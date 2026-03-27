@@ -34,7 +34,7 @@
         document.getElementById("getText").addEventListener('click',getText);
         document.getElementById("getUsers").addEventListener('click',getUsers);
         document.getElementById("getPosts").addEventListener('click',getPosts);
-        document.getElementById("addPost").addEventListener('click',addPost);
+        document.getElementById("addPost").addEventListener('submit',addPost);
         function getText(){
             // fetch('sample.txt').then(function(res){
             //     return res.text();
@@ -95,9 +95,9 @@
             let title=document.getElementById('title').value;
             let body=document.getElementById('body').value;
         fetch('https://jsonplaceholder.typicode.com/posts',{
-            method:'Post',
+            method:'POST',
             headers:{
-                'Accept': "aplication/json,text/plain,*/*",
+                'Accept': "application/json,text/plain,*/*",
                 'Content-type':'application/json'
             },
             body:JSON.stringify({title: title,body:body})
@@ -109,3 +109,80 @@
     </script>
 </body>
 </html>
+<!-- /*
+🔹 FORM + POST REQUEST (FETCH API)
+
+👉 What is happening here?
+
+This part of the code takes user input from a form and sends it to a server using a POST request.
+
+---
+
+🔹 Step-by-step Flow:
+
+1. User fills the form (title + body)
+
+2. Form is submitted
+   → 'submit' event triggers the addPost() function
+
+3. e.preventDefault()
+   → Prevents page reload (default form behavior)
+
+4. Get input values
+   → title and body are taken from input fields
+
+5. fetch() is called with POST method
+   → Sends data to the server
+
+---
+
+🔹 Important Parts of fetch():
+
+1. method: 'POST'
+   → Tells server we are sending new data
+
+2. headers:
+   → 'Content-type': 'application/json'
+   → Tells server that data is in JSON format
+
+3. body:
+   → JSON.stringify({ title, body })
+   → Converts JavaScript object into JSON string
+
+---
+
+🔹 Response Handling:
+
+.then(res => res.json())
+   → Converts server response into JSON
+
+.then(data => console.log(data))
+   → Displays response in console
+
+.catch(err => console.log(err))
+   → Handles errors if request fails
+
+---
+
+🔹 Important Note:
+
+This example uses a fake API (jsonplaceholder),
+so data is NOT actually stored in a database.
+It only simulates a real POST request.
+
+---
+
+🔹 Real-world Use:
+
+This is how apps send data:
+- Creating a post (Instagram, LinkedIn)
+- Submitting a form
+- Sending user data to backend
+
+---
+
+🔹 One-line Summary:
+
+POST request is used to send user data to a server
+by converting it into JSON and sending it using Fetch API.
+*/ -->
